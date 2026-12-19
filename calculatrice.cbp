@@ -70,6 +70,10 @@
 		<Unit filename="tokenisation.h">
 			<Option target="&lt;{~None~}&gt;" />
 		</Unit>
+		<Unit filename="variable.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="variable.h" />
 		<Extensions />
 	</Project>
 </CodeBlocks_project_file>

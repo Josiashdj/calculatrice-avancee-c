@@ -4,6 +4,7 @@
 #include "tokenisation.h"
 #include "erreurs.h"
 #include "string.h"
+#include "variable.h"
 
 int nbErreurs = 0;
 
@@ -25,6 +26,7 @@ int decouperExpression(char *expression, Token *tokens, int *nbTokens, double an
     int i=0;
     *nbTokens =0;
     TypeToken tokenPrecedent = OP;
+    int nbErreurs = 0;
 
     if (expression[0] == '\0')
     {
@@ -95,7 +97,7 @@ int decouperExpression(char *expression, Token *tokens, int *nbTokens, double an
             }
             else if (isalpha(expression[i]))
             {
-                char mot[10];
+                char mot[20];
                 int j = 0;
 
                 /* lire tous les caractères du mot */
@@ -134,13 +136,21 @@ int decouperExpression(char *expression, Token *tokens, int *nbTokens, double an
                     strcpy(tokens[*nbTokens].nomFonction, mot);
                     (*nbTokens)++;
                     tokenPrecedent = FUNC;
+                }else if (variableExiste(mot))
+                {
+                    tokens[*nbTokens].type   = NUM;
+                    tokens[*nbTokens].valeur = lireVariable(mot);
+                    (*nbTokens)++;
+                    tokenPrecedent = NUM;
                 }
+
                 else
                 {
                     afficherErreur(CARACTERE_INVALIDE, expression, i);
                     return 0;
                 }
             }
+
             else if (expression[i] == '+' || expression[i] == '-' || expression[i] == '*' || expression[i] == '/' || expression[i] == '^' || expression[i] == '%')
             {
                 tokens[*nbTokens].type =OP;

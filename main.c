@@ -7,7 +7,20 @@
 #include "erreurs.h"
 #include "evaluation.h"
 #include "historique.h"
+#include <ctype.h>
+#include "variable.h"
 
+char *nettoyerNom(char *nom)
+{
+    while (isspace(*nom)) nom++;
+
+    int fin = strlen(nom) - 1;
+    while (fin >= 0 && isspace(nom[fin])){
+        nom[fin] = '\0';
+        fin--;
+    }
+    return nom;
+}
 
 
 int main(int argc, char *argv[])
@@ -80,17 +93,31 @@ int main(int argc, char *argv[])
                             break;
                         }
 
-                        if (decouperExpression(expression, tokens, &nbTokens, ans))
+                        char *egal = strchr(expression, '=');
+                        char *calcul = expression;
+                        char *nom = NULL;
+
+                        if (egal != NULL)
+                        {
+                            *egal = '\0';
+                            nom = nettoyerNom(expression);
+                            calcul = egal + 1;
+                        }
+
+                        if (decouperExpression(calcul, tokens, &nbTokens, ans))
                         {
                             if (organiserExpression(tokens, nbTokens, sortie, &nbSortie))
                             {
-                                resultat= evaluerExpression(sortie, nbSortie);
+                                resultat = evaluerExpression(sortie, nbSortie);
                                 printf("\n \tResultat : %.4f\n\n", resultat);
-                                ajouterHistorique(expression, resultat);
+
+                                if (nom != NULL)
+                                    definirVariable(nom, resultat);
+
+                                ajouterHistorique(calcul, resultat);
                                 sauvegarderHistorique();
                                 ans = resultat;
                             }
-                            //organiserExpression(tokens, nbTokens, sortie, &nbSortie);
                         }
                         break;
                     }
