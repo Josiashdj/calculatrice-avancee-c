@@ -28,12 +28,23 @@ int main(int argc, char *argv[])
     double ans = 0.0;
     if (argc == 2)
     {
-        char expression[100];
-        Token tokens[50];
         int nbTokens = 0;
-        Token sortie[50];
         int nbSortie = 0;
         double resultat;
+
+        int taille = strlen(argv[1]) + 1;
+        Token *tokens = malloc(taille * sizeof(Token));
+        Token *sortie = malloc(taille * sizeof(Token));
+        char *expression = malloc(taille);
+
+        if (tokens == NULL || sortie == NULL || expression == NULL)
+        {
+            printf("Erreur : memoire insuffisante !\n");
+            free(tokens);
+            free(sortie);
+            free(expression);
+            return 1;
+        }
 
         strcpy(expression, argv[1]);
 
@@ -45,6 +56,10 @@ int main(int argc, char *argv[])
                 printf("\n\tResultat : %.4f\n\n", resultat);
             }
         }
+
+        free(tokens);
+        free(sortie);
+        free(expression);
         return 0;
     }
     else
@@ -77,9 +92,7 @@ int main(int argc, char *argv[])
                     {
 
                         char expression[100];
-                        Token tokens[50];
                         int nbTokens = 0;
-                        Token sortie[50];
                         int nbSortie = 0;
                         double  resultat;
 
@@ -90,6 +103,17 @@ int main(int argc, char *argv[])
                         if (expression[0] == '\0')                            /* ← expression vide */
                         {
                             afficherErreur(EXPRESSION_VIDE, "", 0);
+                            break;
+                        }
+                        int taille = strlen(expression) + 1;
+                        Token *tokens = malloc(taille * sizeof(Token));
+                        Token *sortie = malloc(taille * sizeof(Token));
+
+                        if (tokens == NULL || sortie == NULL)
+                        {
+                            printf("Erreur : memoire insuffisante !\n");
+                            free(tokens);
+                            free(sortie);
                             break;
                         }
 
@@ -119,6 +143,8 @@ int main(int argc, char *argv[])
                                 ans = resultat;
                             }
                         }
+                        free(tokens);
+                        free(sortie);
                         break;
                     }
 

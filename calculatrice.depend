@@ -1,5 +1,5 @@
 # depslib dependency file v1.0
-1797710279 source:d:\langage c\proj1calculatricehdj\calculatrice\main.c
+1797713855 source:d:\langage c\proj1calculatricehdj\calculatrice\main.c
 	<stdio.h>
 	<stdlib.h>
 	<string.h>
@@ -56,14 +56,14 @@
 
 1788561299 d:\langage c\proj1calculatricehdj\calculatrice\erreurs.h
 
-1786299782 source:d:\langage c\proj1calculatricehdj\calculatrice\historique.c
+1797714110 source:d:\langage c\proj1calculatricehdj\calculatrice\historique.c
 	<stdio.h>
 	<stdlib.h>
 	<string.h>
 	<time.h>
 	"historique.h"
 
-1786278736 d:\langage c\proj1calculatricehdj\calculatrice\historique.h
+1797713893 d:\langage c\proj1calculatricehdj\calculatrice\historique.h
 
 1788561536 source:d:\langage c\proj1calculatricehdj\calculatrice\erreurs.c
 	<stdlib.h>
