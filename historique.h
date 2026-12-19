@@ -1,9 +1,6 @@
 #ifndef HISTORIQUE_H_INCLUDED
 #define HISTORIQUE_H_INCLUDED
 
-
-#define MAX_HISTORIQUE 50
-
 typedef struct{
     char expression[100];
     double resultat;
@@ -16,6 +13,7 @@ void afficherHistorique();
 void effacerHistorique();
 void sauvegarderHistorique();
 void chargerHistorique();
+void libererHistorique();
 
 
 #endif // HISTORIQUE_H_INCLUDED

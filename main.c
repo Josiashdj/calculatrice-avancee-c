@@ -177,6 +177,7 @@ int main(int argc, char *argv[])
                 default: printf("Choix invalide !\n");
             }
         } while (choix != 6);
+        void libererHistorique();
     }
 
     return 0;

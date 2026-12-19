@@ -4,25 +4,36 @@
 #include <time.h>
 #include "historique.h"
 
-/* variables globales */
-EntreeHistorique historique[MAX_HISTORIQUE];
+EntreeHistorique *historique = NULL;
+int capacite = 0;
 int nbEntrees = 0;
 
-/* ajouter un calcul à l'historique */
 void ajouterHistorique(char *expression, double resultat)
 {
-    if (nbEntrees < MAX_HISTORIQUE)
+    if (nbEntrees == capacite)
     {
-        strcpy(historique[nbEntrees].expression, expression);
-        historique[nbEntrees].resultat = resultat;
-        time_t maintenant = time(NULL);
-        struct tm *t = localtime(&maintenant);
-        strftime(historique[nbEntrees].date, 30, "%d/%m/%Y %H:%M:%S", t);
-        nbEntrees++;
+        int nouvelleCapacite = (capacite == 0) ? 10 : capacite * 2;
+        EntreeHistorique *temp = realloc(historique,
+                                 nouvelleCapacite * sizeof(EntreeHistorique));
+        if (temp == NULL)
+        {
+            printf("Erreur : memoire insuffisante !\n");
+            return;
+        }
+        historique = temp;
+        capacite = nouvelleCapacite;
     }
+
+    strcpy(historique[nbEntrees].expression, expression);
+    historique[nbEntrees].resultat = resultat;
+
+    time_t maintenant = time(NULL);
+    struct tm *t = localtime(&maintenant);
+    strftime(historique[nbEntrees].date, 30, "%d/%m/%Y %H:%M:%S", t);
+
+    nbEntrees++;
 }
 
-/* afficher tous les calculs */
 void afficherHistorique()
 {
     if (nbEntrees == 0)
@@ -61,12 +72,25 @@ void chargerHistorique()
     FILE *fichier = fopen("Historique_de_calculs.txt", "r");
     if (fichier == NULL)
     {
-        return; /* pas de fichier → historique vide */
+        return;
     }
-    while (nbEntrees < MAX_HISTORIQUE)
+
+    char date[30], expr[100];
+    double res;
+
+    while (fscanf(fichier, "[%29[^]]] %99[^=]= %lf\n", date, expr, &res) == 3)
     {
-        int lu = fscanf(fichier, "[%29[^]]] %99[^=]= %lf\n",historique[nbEntrees].date, historique[nbEntrees].expression, &historique[nbEntrees].resultat);
-        if (lu != 3) break;
+        if (nbEntrees == capacite)
+        {
+            int nouvelle = (capacite == 0) ? 10 : capacite * 2;
+            EntreeHistorique *temp = realloc(historique, nouvelle * sizeof(EntreeHistorique));
+            if (temp == NULL) break;
+            historique = temp;
+            capacite = nouvelle;
+        }
+        strcpy(historique[nbEntrees].date, date);
+        strcpy(historique[nbEntrees].expression, expr);
+        historique[nbEntrees].resultat = res;
         nbEntrees++;
     }
     fclose(fichier);
@@ -78,4 +102,12 @@ void effacerHistorique()
 {
     nbEntrees = 0;
     printf("Historique efface avec succes !\n");
+}
+
+void libererHistorique()
+{
+    free(historique);
+    historique = NULL;
+    nbEntrees = 0;
+    capacite = 0;
 }

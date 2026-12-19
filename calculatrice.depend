@@ -21,13 +21,14 @@
 
 1788654144 d:\langage c\proj1calculatricehdj\calculatrice\tokenisation.h
 
-1788562906 source:d:\langage c\proj1calculatricehdj\calculatrice\tokenisation.c
+1797712470 source:d:\langage c\proj1calculatricehdj\calculatrice\tokenisation.c
 	<stdio.h>
 	<stdlib.h>
 	<ctype.h>
 	"tokenisation.h"
 	"erreurs.h"
 	"string.h"
+	"variable.h"
 
 1788562402 source:d:\langage c\proj1calculatricehdj\calculatrice\organiser_expression.c
 	<stdio.h>
