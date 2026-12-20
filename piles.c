@@ -1,25 +1,17 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "piles.h"
-// On initialise la pile de nombres  avant le debut du calcul
-void initialiserNombres(PileNombres *pile)
-{
-    pile->indiceSommet = -1;
-}
-// On initialise la pile d'operateurs avant le debut du calcul
+
 void initialiserOperateurs(PileOperateurs *pile)
 {
     pile->indiceSommet = -1;
+    pile->capacite = 10;
+    pile->operateurs = malloc(pile->capacite * sizeof(char));
 }
 
-//Vérifie si la pile de nombres est vide Retourne 1 si vide, 0 sinon
 int pileNombresEstVide(PileNombres *pile)
 {
    return pile->indiceSommet == -1;
-}
-int pileNombresEstPleine(PileNombres *pile)
-{
-   return pile->indiceSommet == CAPACITE_MAX - 1;
 }
 
 //Vérifie si la pile d'opérateurs est vide Retourne 1 si vide, 0 sinon
@@ -27,29 +19,49 @@ int pileOperateursEstVide(PileOperateurs *pile)
 {
     return pile->indiceSommet == -1;
 }
-int pileOperateursEstPleine(PileOperateurs *pile)
+
+void initialiserNombres(PileNombres *pile)
 {
-    return pile->indiceSommet == CAPACITE_MAX - 1;
+    pile->indiceSommet = -1;
+    pile->capacite = 10;
+    pile->nombres = malloc(pile->capacite * sizeof(double));
 }
-
-
-
 
 void empilerNombre(PileNombres *pile, double nombre)
 {
-   if (!pileNombresEstPleine(pile))
-   {
-        /* Incrémenter et stocker en même temps */
-        pile->nombres[++pile->indiceSommet] = nombre;
-        /* ++pile->indiceSommet signifie : incrémente D'ABORD, puis utilise */
-   }
+    if (pile->indiceSommet == pile->capacite - 1)   /* pile pleine ? */
+    {
+        int nouvelle = pile->capacite * 2;
+        double *temp = realloc(pile->nombres, nouvelle * sizeof(double));
+        if (temp == NULL) return;                   /* échec : on n'empile pas */
+        pile->nombres = temp;
+        pile->capacite = nouvelle;
+    }
+    pile->nombres[++pile->indiceSommet] = nombre;
+}
+
+void libererNombres(PileNombres *pile)
+{
+    free(pile->nombres);
+    pile->nombres = NULL;
 }
 void empilerOperateur(PileOperateurs *pile, char operateur)
 {
-    if (!pileOperateursEstPleine(pile))
+    if (pile->indiceSommet == pile->capacite - 1)
     {
-        pile->operateurs[++pile->indiceSommet] = operateur;
+        int nouvelle = pile->capacite * 2;
+        char *temp = realloc(pile->operateurs, nouvelle * sizeof(char));
+        if (temp == NULL) return;
+        pile->operateurs = temp;
+        pile->capacite = nouvelle;
     }
+    pile->operateurs[++pile->indiceSommet] = operateur;
+}
+
+void libererOperateurs(PileOperateurs *pile)
+{
+    free(pile->operateurs);
+    pile->operateurs = NULL;
 }
 
 

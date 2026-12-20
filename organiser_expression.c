@@ -20,8 +20,8 @@ int organiserExpression(Token *tokens, int nbTokens, Token *sortie, int *nbSorti
     PileOperateurs pile;
     initialiserOperateurs(&pile);
     *nbSortie = 0;
-    char fonctions[50][10];
-    int nbFonctions = 0;
+    char (*fonctions)[10] = malloc(nbTokens * sizeof(*fonctions));
+    if (fonctions == NULL) { libererOperateurs(&pile); return 0; }    int nbFonctions = 0;
 
     int i;
     for(i=0; i< nbTokens;i++)
@@ -84,12 +84,13 @@ int organiserExpression(Token *tokens, int nbTokens, Token *sortie, int *nbSorti
         if (lireSommetOperateur(&pile) == '(')
         {
             afficherErreur(PARENTHESE_ERREUR, "", 0);
+            libererOperateurs(&pile);
             return 0;
         }
         sortie[*nbSortie].type = OP;
         sortie[*nbSortie].symbole = depilerOperateur(&pile);
         (*nbSortie)++;
     }
-
+    libererOperateurs(&pile);
     return 1;
 }

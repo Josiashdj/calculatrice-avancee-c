@@ -1,5 +1,5 @@
 # depslib dependency file v1.0
-1797713855 source:d:\langage c\proj1calculatricehdj\calculatrice\main.c
+1797715780 source:d:\langage c\proj1calculatricehdj\calculatrice\main.c
 	<stdio.h>
 	<stdlib.h>
 	<string.h>
@@ -12,9 +12,9 @@
 	<ctype.h>
 	"variable.h"
 
-1775466186 d:\langage c\proj1calculatricehdj\calculatrice\piles.h
+1797801999 d:\langage c\proj1calculatricehdj\calculatrice\piles.h
 
-1775421193 source:d:\langage c\proj1calculatricehdj\calculatrice\piles.c
+1797801921 source:d:\langage c\proj1calculatricehdj\calculatrice\piles.c
 	<stdio.h>
 	<stdlib.h>
 	"piles.h"
@@ -30,7 +30,7 @@
 	"string.h"
 	"variable.h"
 
-1788562402 source:d:\langage c\proj1calculatricehdj\calculatrice\organiser_expression.c
+1797803365 source:d:\langage c\proj1calculatricehdj\calculatrice\organiser_expression.c
 	<stdio.h>
 	<stdlib.h>
 	"organiser_expression.h"
@@ -46,7 +46,7 @@
 	"piles.h"
 	"tokenisation.h"
 
-1788562540 source:d:\langage c\proj1calculatricehdj\calculatrice\evaluation.c
+1797802559 source:d:\langage c\proj1calculatricehdj\calculatrice\evaluation.c
 	<stdio.h>
 	<stdlib.h>
 	<math.h>

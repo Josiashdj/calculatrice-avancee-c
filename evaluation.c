@@ -33,6 +33,7 @@ double evaluerExpression(Token *sortie, int nbSortie)
                 if (b == 0)
                 {
                     afficherErreur(DIVISION_ZERO, "", 0);
+                    libererNombres(&pile);
                     return 0.0;
                 }
                 resultat = a / b;
@@ -68,5 +69,7 @@ double evaluerExpression(Token *sortie, int nbSortie)
                 empilerNombre(&pile, resultat);
             }
     }
-    return depilerNombre(&pile);
+    double res = depilerNombre(&pile);
+    libererNombres(&pile);
+    return res;
 }
