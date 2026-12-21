@@ -6,8 +6,6 @@
 #include "string.h"
 #include "variable.h"
 
-int nbErreurs = 0;
-
 int comparerSansCasse(char *s1, char *s2)
 {
     int i = 0;
@@ -60,10 +58,10 @@ int decouperExpression(char *expression, Token *tokens, int *nbTokens, double an
                 (*nbTokens)++;
                 tokenPrecedent = NUM;
             }
-            else if(isdigit(expression[i])) //isdigit pour les chiffres
+            else if (isdigit(expression[i]))
             {
                 char buffer[50];
-                int j=0;
+                int j = 0;
 
                 while (isdigit(expression[i]) || expression[i] == '.')
                 {
@@ -71,9 +69,20 @@ int decouperExpression(char *expression, Token *tokens, int *nbTokens, double an
                     j++;
                     i++;
                 }
-                buffer[j]= '\0'; // on termine la chaine
+
+                /* exposant : AVANT le '\0' */
+                if ((expression[i] == 'e' || expression[i] == 'E') &&  (isdigit(expression[i+1]) ||  ((expression[i+1] == '+' || expression[i+1] == '-') && isdigit(expression[i+2]))))
+                {
+                    buffer[j++] = expression[i++];
+                    if (expression[i] == '+' || expression[i] == '-')
+                        buffer[j++] = expression[i++];
+                    while (isdigit(expression[i]))
+                        buffer[j++] = expression[i++];
+                }
+
+                buffer[j] = '\0';
                 tokens[*nbTokens].type = NUM;
-                tokens[*nbTokens].valeur = atof(buffer); // atof est une fonction de bibliothèque
+                tokens[*nbTokens].valeur = atof(buffer);
                 (*nbTokens)++;
                 tokenPrecedent = NUM;
             }
@@ -144,7 +153,7 @@ int decouperExpression(char *expression, Token *tokens, int *nbTokens, double an
                 else
                 {
                     afficherErreur(CARACTERE_INVALIDE, expression, i);
-                    return 0;
+                    nbErreurs++;
                 }
             }
 

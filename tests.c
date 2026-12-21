@@ -54,6 +54,10 @@ int main(void)
     tester("2+3^2", 11);
     tester("2^3*2", 16);
     tester("10%4*2", 4);
+    tester("1.5e-3", 0.0015);
+    tester("2E+3", 2000);
+    tester("2e3+1", 2001);
+    tester("2*e", 5.4365637);
 
     printf("\n%d reussis, %d echecs\n", nbReussis, nbEchecs);
     return nbEchecs;
