@@ -1,0 +1,60 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <math.h>
+#include "tokenisation.h"
+#include "organiser_expression.h"
+#include "evaluation.h"
+
+int nbReussis = 0, nbEchecs = 0;
+
+int tester(char *expression, double attendu)
+{
+    int taille = strlen(expression) + 1;
+    Token *tokens = malloc(taille * sizeof(Token));
+    Token *sortie = malloc(taille * sizeof(Token));
+    int nbTokens = 0, nbSortie = 0;
+    double resultat = 0.0;
+    int ok = 0;
+
+    if (tokens != NULL && sortie != NULL)
+    {
+        if (decouperExpression(expression, tokens, &nbTokens, 0.0))
+        {
+            if (organiserExpression(tokens, nbTokens, sortie, &nbSortie))
+            {
+                resultat = evaluerExpression(sortie, nbSortie);;               /* quelle fonction ? */
+                ok = (fabs(resultat - attendu) < 0.0001);
+            }
+        }
+    }
+
+    if (ok) { printf("OK     %s\n", expression); nbReussis++; }
+    else    { printf("ECHEC  %s (attendu %.4f, obtenu %.4f)\n", expression, attendu, resultat); nbEchecs++; }
+
+    free(tokens);
+    free(sortie);
+    return ok;
+}
+
+int main(void)
+{
+    tester("-5+3", -2);
+    tester("5*-2", -10);
+    tester("10%3", 1);
+    tester("2^10", 1024);
+    tester("sqrt(16)", 4);
+    tester("abs(-5)", 5);
+    tester("2*pi", 6.2831853);
+    tester("(10+5)*2-8/4", 28);
+    tester("2+3*4", 14);
+    tester("2^3^2", 512);
+    tester("((2+3))*2", 10);
+    tester("sqrt(abs(-16))", 4);
+    tester("2+3^2", 11);
+    tester("2^3*2", 16);
+    tester("10%4*2", 4);
+
+    printf("\n%d reussis, %d echecs\n", nbReussis, nbEchecs);
+    return nbEchecs;
+}

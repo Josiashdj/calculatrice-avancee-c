@@ -8,7 +8,6 @@
 
 int nbErreurs = 0;
 
-/* convertit une chaîne en minuscules pour comparaison */
 int comparerSansCasse(char *s1, char *s2)
 {
     int i = 0;
@@ -63,17 +62,16 @@ int decouperExpression(char *expression, Token *tokens, int *nbTokens, double an
             }
             else if(isdigit(expression[i])) //isdigit pour les chiffres
             {
-                char buffer[50]; // stocke temporairement les chiffre
+                char buffer[50];
                 int j=0;
 
                 while (isdigit(expression[i]) || expression[i] == '.')
                 {
-                    buffer[j] = expression[i]; // on copie chaque chiffre
+                    buffer[j] = expression[i];
                     j++;
                     i++;
                 }
                 buffer[j]= '\0'; // on termine la chaine
-                /*On convertit et on stocke l'expression découpé*/
                 tokens[*nbTokens].type = NUM;
                 tokens[*nbTokens].valeur = atof(buffer); // atof est une fonction de bibliothèque
                 (*nbTokens)++;
@@ -87,7 +85,7 @@ int decouperExpression(char *expression, Token *tokens, int *nbTokens, double an
                 i++;
                 tokenPrecedent = PAR_OUV;
             }
-            else if(expression[i] == ')') // parenthèse
+            else if(expression[i] == ')')
             {
                 tokens[*nbTokens].type =PAR_FER;
                 tokens[*nbTokens].symbole = ')';
@@ -100,7 +98,6 @@ int decouperExpression(char *expression, Token *tokens, int *nbTokens, double an
                 char mot[20];
                 int j = 0;
 
-                /* lire tous les caractères du mot */
                 while (isalpha(expression[i]))
                 {
                     mot[j] = expression[i];
@@ -123,10 +120,10 @@ int decouperExpression(char *expression, Token *tokens, int *nbTokens, double an
                     (*nbTokens)++;
                     tokenPrecedent = NUM;
                 }
-                else if (comparerSansCasse(mot, "ans") == 0)  /* ← ajoute ici */
+                else if (comparerSansCasse(mot, "ans") == 0)
                 {
                     tokens[*nbTokens].type   = NUM;
-                    tokens[*nbTokens].valeur = ans; /* quelle valeur met-on ici ? */
+                    tokens[*nbTokens].valeur = ans;
                     (*nbTokens)++;
                     tokenPrecedent = NUM;
                 }

@@ -100,7 +100,7 @@ int main(int argc, char *argv[])
                         //scanf(" %[^\n]", expression);
                         fgets(expression, 100, stdin);
                         expression[strcspn(expression, "\n")] = '\0';
-                        if (expression[0] == '\0')                            /* ← expression vide */
+                        if (expression[0] == '\0')
                         {
                             afficherErreur(EXPRESSION_VIDE, "", 0);
                             break;

@@ -8,7 +8,6 @@
 double evaluerExpression(Token *sortie, int nbSortie)
 {
 
-    // on prepare la pile qui va stocker le nombre temporairement les calcul intermédiaire
     PileNombres pile;
     initialiserNombres(&pile);
 

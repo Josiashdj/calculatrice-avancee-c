@@ -9,7 +9,8 @@
 
 int priorite(char op)
 {
-    if(op == '*' || op == '/') return 2;
+    if (op == '^') return 3;
+    if(op == '*' || op == '/' || op == '%') return 2;
     if(op == '+' || op == '-') return 1;
     return 0;
 }
@@ -37,7 +38,7 @@ int organiserExpression(Token *tokens, int nbTokens, Token *sortie, int *nbSorti
         else if(tokens[i].type == OP)
         {
             // on verifie la priorite entre les operateur
-            while(!pileOperateursEstVide(&pile) && lireSommetOperateur(&pile) != '(' && priorite(lireSommetOperateur(&pile)) >= priorite(tokens[i].symbole))
+            while (!pileOperateursEstVide(&pile)  && lireSommetOperateur(&pile) != '('  && lireSommetOperateur(&pile) != 'f'  && (priorite(lireSommetOperateur(&pile)) > priorite(tokens[i].symbole)  || (priorite(lireSommetOperateur(&pile)) == priorite(tokens[i].symbole)  && tokens[i].symbole != '^')))
             {
                 sortie[*nbSortie].type = OP;
                 sortie[*nbSortie].symbole = depilerOperateur(&pile);
@@ -78,7 +79,6 @@ int organiserExpression(Token *tokens, int nbTokens, Token *sortie, int *nbSorti
         }
     }
 
-    //On vide le reste de la pile dans la sortie
     while(!pileOperateursEstVide(&pile))
     {
         if (lireSommetOperateur(&pile) == '(')

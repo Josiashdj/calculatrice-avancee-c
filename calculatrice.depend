@@ -1,5 +1,5 @@
 # depslib dependency file v1.0
-1797715780 source:d:\langage c\proj1calculatricehdj\calculatrice\main.c
+1797870592 source:d:\langage c\proj1calculatricehdj\calculatrice\main.c
 	<stdio.h>
 	<stdlib.h>
 	<string.h>
@@ -21,7 +21,7 @@
 
 1788654144 d:\langage c\proj1calculatricehdj\calculatrice\tokenisation.h
 
-1797712470 source:d:\langage c\proj1calculatricehdj\calculatrice\tokenisation.c
+1797889247 source:d:\langage c\proj1calculatricehdj\calculatrice\tokenisation.c
 	<stdio.h>
 	<stdlib.h>
 	<ctype.h>
@@ -30,7 +30,7 @@
 	"string.h"
 	"variable.h"
 
-1797803365 source:d:\langage c\proj1calculatricehdj\calculatrice\organiser_expression.c
+1797889020 source:d:\langage c\proj1calculatricehdj\calculatrice\organiser_expression.c
 	<stdio.h>
 	<stdlib.h>
 	"organiser_expression.h"
@@ -46,7 +46,7 @@
 	"piles.h"
 	"tokenisation.h"
 
-1797802559 source:d:\langage c\proj1calculatricehdj\calculatrice\evaluation.c
+1797889271 source:d:\langage c\proj1calculatricehdj\calculatrice\evaluation.c
 	<stdio.h>
 	<stdlib.h>
 	<math.h>
@@ -65,7 +65,7 @@
 
 1797713893 d:\langage c\proj1calculatricehdj\calculatrice\historique.h
 
-1788561536 source:d:\langage c\proj1calculatricehdj\calculatrice\erreurs.c
+1797870607 source:d:\langage c\proj1calculatricehdj\calculatrice\erreurs.c
 	<stdlib.h>
 	<stdio.h>
 	"erreurs.h"
@@ -76,4 +76,13 @@
 	<stdio.h>
 	<string.h>
 	"variable.h"
+
+1797863843 source:d:\langage c\proj1calculatricehdj\calculatrice\tests.c
+	<stdio.h>
+	<stdlib.h>
+	<string.h>
+	<math.h>
+	"tokenisation.h"
+	"organiser_expression.h"
+	"evaluation.h"
 

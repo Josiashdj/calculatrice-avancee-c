@@ -10,7 +10,6 @@ void afficherErreur(TypeErreur erreur, char *expression, int position)
         printf(" ");
     printf("^\n");
 
-    /* afficher le message d'erreur */
     switch (erreur)
     {
         case DIVISION_ZERO:
