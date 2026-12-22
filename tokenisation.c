@@ -178,7 +178,15 @@ int decouperExpression(char *expression, Token *tokens, int *nbTokens, double an
                     strcpy(tokens[*nbTokens].nomFonction, mot);
                     (*nbTokens)++;
                     tokenPrecedent = FUNC;
-                }else if (variableExiste(mot))
+                }
+                else if (comparerSansCasse(mot, "xor") == 0)
+                {
+                    tokens[*nbTokens].type = OP;
+                    tokens[*nbTokens].symbole = 'x';
+                    (*nbTokens)++;
+                    tokenPrecedent = OP;
+                }
+                else if (variableExiste(mot))
                 {
                     tokens[*nbTokens].type   = NUM;
                     tokens[*nbTokens].valeur = lireVariable(mot);
@@ -193,12 +201,28 @@ int decouperExpression(char *expression, Token *tokens, int *nbTokens, double an
                 }
             }
 
-            else if (expression[i] == '+' || expression[i] == '-' || expression[i] == '*' || expression[i] == '/' || expression[i] == '^' || expression[i] == '%')
+            else if (expression[i] == '+' || expression[i] == '-' || expression[i] == '*' || expression[i] == '/' || expression[i] == '^' || expression[i] == '%' || expression[i] == '&' || expression[i] == '|')
             {
                 tokens[*nbTokens].type =OP;
                 tokens[*nbTokens].symbole = expression[i];
                 (*nbTokens)++;
                 i++;
+                tokenPrecedent = OP;
+            }
+            else if (expression[i] == '<' && expression[i+1] == '<')
+            {
+                tokens[*nbTokens].type = OP;
+                tokens[*nbTokens].symbole = '<';
+                (*nbTokens)++;
+                i += 2;                      /* on saute les deux caractères */
+                tokenPrecedent = OP;
+            }
+            else if (expression[i] == '>' && expression[i+1] == '>')
+            {
+                tokens[*nbTokens].type = OP;
+                tokens[*nbTokens].symbole = '>';
+                (*nbTokens)++;
+                i += 2;
                 tokenPrecedent = OP;
             }
             else  // sinon, les opérateurs

@@ -47,6 +47,11 @@ double evaluerExpression(Token *sortie, int nbSortie)
                 resultat = fmod(a, b);
 
             }
+            else if (sortie[i].symbole == '&') resultat = (double)((long)a & (long)b);
+            else if (sortie[i].symbole == '|') resultat = (double)((long)a | (long)b);
+            else if (sortie[i].symbole == '<') resultat = (double)((long)a << (long)b);
+            else if (sortie[i].symbole == '>') resultat = (double)((long)a >> (long)b);
+            else if (sortie[i].symbole == 'x') resultat = (double)((long)a ^ (long)b);
 
 
             empilerNombre(&pile, resultat);

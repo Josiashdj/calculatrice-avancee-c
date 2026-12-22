@@ -68,6 +68,11 @@ int main(void)
     tester("2#1010", 10);
     tester("8#77", 63);
     tester("16#FF", 255);
+    tester("12&10", 8);
+    tester("12|10", 14);
+    tester("1<<4", 16);
+    tester("16>>2", 4);
+    tester("1+2<<3", 24);   /* + avant << : (1+2)<<3 */
 
     printf("\n%d reussis, %d echecs\n", nbReussis, nbEchecs);
     return nbEchecs;

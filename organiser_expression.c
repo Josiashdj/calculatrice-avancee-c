@@ -9,10 +9,13 @@
 
 int priorite(char op)
 {
-    if (op == '^') return 3;
-    if(op == '*' || op == '/' || op == '%') return 2;
-    if(op == '+' || op == '-') return 1;
-    return 0;
+    if (op == '^') return 5;
+    if (op == '*' || op == '/' || op == '%') return 4;
+    if (op == '+' || op == '-') return 3;
+    if (op == '<' || op == '>') return 2;
+    if (op == '&') return 1;
+    if (op == '|' || op == 'x') return 0;
+    return -1;
 }
 
 int organiserExpression(Token *tokens, int nbTokens, Token *sortie, int *nbSortie)
