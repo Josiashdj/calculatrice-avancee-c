@@ -172,6 +172,15 @@ int main(int argc, char *argv[])
                         printf("\t||   2 * (12 * 4) + 4 / 3               ||\n");
                         printf("\t||   (10 + 5) * 2 - 8 / 4               ||\n");
                         printf("\t||   2 ^ 10                             ||\n");
+                        printf("\t||                                      ||\n");
+                        printf("\t||                                      ||\n");
+                        printf("\t|| Autres :                             ||\n");
+                        printf("\t||   %%  modulo     sqrt(16)  pi  e  ans ||\n");
+                        printf("\t||   x = 5  (variable)   1.5e-3         ||\n");
+                        printf("\t|| Bases :                              ||\n");
+                        printf("\t||   0xFF     hexadecimal  (255)        ||\n");
+                        printf("\t||   0b1010   binaire      (10)         ||\n");
+                        printf("\t||   5#1234   base 5       (194)        ||\n");
                         printf("\t==========================================\n\n");
                         break;
                     }

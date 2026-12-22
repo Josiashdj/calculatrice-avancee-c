@@ -21,7 +21,7 @@
 
 1788654144 d:\langage c\proj1calculatricehdj\calculatrice\tokenisation.h
 
-1797889247 source:d:\langage c\proj1calculatricehdj\calculatrice\tokenisation.c
+1797928666 source:d:\langage c\proj1calculatricehdj\calculatrice\tokenisation.c
 	<stdio.h>
 	<stdlib.h>
 	<ctype.h>
@@ -77,10 +77,11 @@
 	<string.h>
 	"variable.h"
 
-1797889885 source:d:\langage c\proj1calculatricehdj\calculatrice\tests.c
+1797929227 source:d:\langage c\proj1calculatricehdj\calculatrice\tests.c
 	<stdio.h>
 	<stdlib.h>
 	<string.h>
+	<ctype.h>
 	<math.h>
 	"tokenisation.h"
 	"organiser_expression.h"

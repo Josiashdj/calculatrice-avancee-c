@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <ctype.h>
 #include <math.h>
 #include "tokenisation.h"
 #include "organiser_expression.h"
@@ -29,7 +30,7 @@ int tester(char *expression, double attendu)
         }
     }
 
-    if (ok) { printf("OK     %s\n", expression); nbReussis++; }
+    if (ok) { printf("OK     %s = %.4f\n", expression, resultat); nbReussis++; }
     else    { printf("ECHEC  %s (attendu %.4f, obtenu %.4f)\n", expression, attendu, resultat); nbEchecs++; }
 
     free(tokens);
@@ -58,6 +59,15 @@ int main(void)
     tester("2E+3", 2000);
     tester("2e3+1", 2001);
     tester("2*e", 5.4365637);
+    tester("0xFF", 255);
+    tester("0b1010", 10);
+    tester("0xFF+1", 256);
+    tester("0b11*2", 6);
+    tester("0x1F+0b1", 32);
+    tester("5#1234", 194);
+    tester("2#1010", 10);
+    tester("8#77", 63);
+    tester("16#FF", 255);
 
     printf("\n%d reussis, %d echecs\n", nbReussis, nbEchecs);
     return nbEchecs;

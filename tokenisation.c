@@ -52,6 +52,7 @@ int decouperExpression(char *expression, Token *tokens, int *nbTokens, double an
                     buffer[j] = expression[i];
                     j++; i++;
                 }
+
                 buffer[j] = '\0';
                 tokens[*nbTokens].type   = NUM;
                 tokens[*nbTokens].valeur = atof(buffer);
@@ -60,6 +61,41 @@ int decouperExpression(char *expression, Token *tokens, int *nbTokens, double an
             }
             else if (isdigit(expression[i]))
             {
+                if (expression[i] == '0' && (expression[i+1] == 'x' || expression[i+1] == 'X') && isxdigit(expression[i+2]))
+                {
+                    char *fin;
+                    long v = strtol(expression + i + 2, &fin, 16);
+                    tokens[*nbTokens].type = NUM;
+                    tokens[*nbTokens].valeur = (double)v;
+                    (*nbTokens)++;
+                    i = fin - expression;
+                    tokenPrecedent = NUM;
+                    continue;
+                }
+                else if (expression[i] == '0' && (expression[i+1] == 'b' || expression[i+1] == 'B') && (expression[i+2] == '0' || expression[i+2] == '1'))
+                {
+                    char *fin;
+                    long v = strtol(expression + i + 2, &fin, 2);
+                    tokens[*nbTokens].type = NUM;
+                    tokens[*nbTokens].valeur = (double)v;
+                    (*nbTokens)++;
+                    i = fin - expression;
+                    tokenPrecedent = NUM;
+                    continue;
+                }
+                /* détecter  base#chiffres  */
+                char *fin;
+                long base = strtol(expression + i, &fin, 10);
+                if (*fin == '#' && base >= 2 && base <= 36)
+                {
+                    long v = strtol(fin + 1, &fin, (int)base);
+                    tokens[*nbTokens].type = NUM;
+                    tokens[*nbTokens].valeur = (double)v;
+                    (*nbTokens)++;
+                    i = fin - expression;
+                    tokenPrecedent = NUM;
+                    continue;
+                }
                 char buffer[50];
                 int j = 0;
 
