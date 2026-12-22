@@ -23,6 +23,26 @@ char *nettoyerNom(char *nom)
 }
 
 
+void afficherBase(long n, int base)
+{
+    char chiffres[] = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    char tampon[70];
+    int k = 0;
+
+    if (n == 0) { printf("0"); return; }
+    if (n < 0) { printf("-"); n = -n; }
+
+    while (n > 0)
+    {
+        tampon[k++] = chiffres[n % base];
+        n /= base;
+    }
+    while (k > 0)
+        printf("%c", tampon[--k]);
+}
+
+
+
 int main(int argc, char *argv[])
 {
     double ans = 0.0;
@@ -127,14 +147,36 @@ int main(int argc, char *argv[])
                             nom = nettoyerNom(expression);
                             calcul = egal + 1;
                         }
+                        int baseSortie = 0;
+                        char *dieses = strstr(calcul, "##");
+                        if (dieses != NULL)
+                        {
+                            *dieses = '\0';
+                            baseSortie = atoi(dieses + 2);
+                            if (baseSortie < 2 || baseSortie > 36)
+                            {
+                                printf("Erreur : la base doit etre entre 2 et 36.\n");
+                                free(tokens);
+                                free(sortie);
+                                break;
+                            }
+                        }
 
                         if (decouperExpression(calcul, tokens, &nbTokens, ans))
                         {
                             if (organiserExpression(tokens, nbTokens, sortie, &nbSortie))
                             {
                                 resultat = evaluerExpression(sortie, nbSortie);
-                                printf("\n \tResultat : %.4f\n\n", resultat);
-
+                                if (baseSortie != 0)
+                                {
+                                    printf("\n \tResultat (base %d) : ", baseSortie);
+                                    afficherBase((long)resultat, baseSortie);
+                                    printf("\n\n");
+                                }
+                                else
+                                {
+                                    printf("\n \tResultat : %.4f\n\n", resultat);
+                                }
                                 if (nom != NULL)
                                     definirVariable(nom, resultat);
 
@@ -177,10 +219,15 @@ int main(int argc, char *argv[])
                         printf("\t|| Autres :                             ||\n");
                         printf("\t||   %%  modulo     sqrt(16)  pi  e  ans ||\n");
                         printf("\t||   x = 5  (variable)   1.5e-3         ||\n");
-                        printf("\t|| Bases :                              ||\n");
+                        printf("\t|| Conversion en base 10 :              ||\n");
                         printf("\t||   0xFF     hexadecimal  (255)        ||\n");
                         printf("\t||   0b1010   binaire      (10)         ||\n");
                         printf("\t||   5#1234   base 5       (194)        ||\n");
+                        printf("\t||                                      ||\n");
+                        printf("\t|| Conversion base à base :             ||\n");
+                        printf("\t||   255##16        -> FF               ||\n");
+                        printf("\t||   10##2          -> 1010             ||\n");
+                        printf("\t||   (2+3)*4##2     -> 10100            ||\n");
                         printf("\t==========================================\n\n");
                         break;
                     }
