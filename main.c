@@ -10,6 +10,7 @@
 #include <ctype.h>
 #include "variable.h"
 #include "fonctions.h"
+#include "arbre.h"
 
 char *nettoyerNom(char *nom)
 {
@@ -178,9 +179,12 @@ int main(int argc, char *argv[])
                         }
                         if (decouperExpression(calcul, tokens, &nbTokens, ans))
                         {
-                            if (organiserExpression(tokens, nbTokens, sortie, &nbSortie))
+                           Noeud *racine = construireArbre(tokens, nbTokens);
+                            if (racine != NULL)
                             {
-                                resultat = evaluerExpression(sortie, nbSortie);
+                                resultat = evaluerArbre(racine);
+                                libererArbre(racine);
+
                                 if (baseSortie != 0)
                                 {
                                     printf("\n \tResultat (base %d) : ", baseSortie);
@@ -197,6 +201,10 @@ int main(int argc, char *argv[])
                                 ajouterHistorique(calcul, resultat);
                                 sauvegarderHistorique();
                                 ans = resultat;
+                            }
+                            else
+                            {
+                                printf("\n \tErreur de syntaxe.\n\n");
                             }
                         }
                         if (decouperExpression(calcul, tokens, &nbTokens, ans))
