@@ -113,6 +113,11 @@ int main(void)
     testerArbre("(10+5)*2-8/4", 28);
     testerArbre("sqrt(16)", 4);
     testerArbre("sqrt(abs(-16))", 4);
+    testerArbre("12&10", 8);
+    testerArbre("1<<4", 16);
+    testerArbre("1+2<<3", 24);
+    testerArbre("12|10", 14);
+    testerArbre("12 xor 10", 6);
 
     printf("\n%d reussis, %d echecs\n", nbReussis, nbEchecs);
     return nbEchecs;

@@ -10,6 +10,8 @@
 static Token *T;
 static int N, pos;
 void libererArbre(Noeud *n);
+static Noeud *somme(void);
+static Noeud *expression(void);
 
 static Noeud *nouveauNoeud(TypeToken type)
 {
@@ -101,7 +103,7 @@ static Noeud *terme(void)               /* * / % */
 
 
 
-static Noeud *expression(void)          /* + - */
+static Noeud *somme(void)          /* + - */
 {
     Noeud *g = terme();
     while (g != NULL && pos < N && T[pos].type == OP &&
@@ -116,6 +118,62 @@ static Noeud *expression(void)          /* + - */
     }
     return g;
 }
+
+
+
+static Noeud *decalage(void)            /* << >> */
+{
+    Noeud *g = somme();
+    while (g != NULL && pos < N && T[pos].type == OP &&
+           (T[pos].symbole == '<' || T[pos].symbole == '>'))
+    {
+        Noeud *n = nouveauNoeud(OP);
+        n->symbole = T[pos].symbole;
+        pos++;
+        n->gauche = g;
+        n->droite = somme();
+        g = n;
+    }
+    return g;
+}
+
+
+
+static Noeud *et(void)                  /* & */
+{
+    Noeud *g = decalage();
+    while (g != NULL && pos < N && T[pos].type == OP &&
+           T[pos].symbole == '&')
+    {
+        Noeud *n = nouveauNoeud(OP);
+        n->symbole = '&';
+        pos++;
+        n->gauche = g;
+        n->droite = decalage();
+        g = n;
+    }
+    return g;
+}
+
+
+
+
+static Noeud *expression(void)          /* | et xor */
+{
+    Noeud *g = et();
+    while (g != NULL && pos < N && T[pos].type == OP &&
+           (T[pos].symbole == '|' || T[pos].symbole == 'x'))
+    {
+        Noeud *n = nouveauNoeud(OP);
+        n->symbole = T[pos].symbole;
+        pos++;
+        n->gauche = g;
+        n->droite = et();
+        g = n;
+    }
+    return g;
+}
+
 
 
 Noeud *construireArbre(Token *tokens, int nbTokens)

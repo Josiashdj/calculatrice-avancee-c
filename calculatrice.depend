@@ -78,7 +78,7 @@
 	<string.h>
 	"variable.h"
 
-1798078158 source:d:\langage c\proj1calculatricehdj\calculatrice\tests.c
+1798146573 source:d:\langage c\proj1calculatricehdj\calculatrice\tests.c
 	<stdio.h>
 	<stdlib.h>
 	<string.h>
@@ -88,6 +88,7 @@
 	"organiser_expression.h"
 	"evaluation.h"
 	"fonctions.h"
+	"arbre.h"
 
 1798078031 source:d:\langage c\proj1calculatricehdj\calculatrice\fonctions.c
 	<stdio.h>
@@ -97,7 +98,7 @@
 
 1797972261 d:\langage c\proj1calculatricehdj\calculatrice\fonctions.h
 
-1798146102 source:d:\langage c\proj1calculatricehdj\calculatrice\arbre.c
+1798146962 source:d:\langage c\proj1calculatricehdj\calculatrice\arbre.c
 	<stdio.h>
 	<stdlib.h>
 	<math.h>
