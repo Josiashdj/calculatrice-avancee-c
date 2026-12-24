@@ -1,5 +1,5 @@
 # depslib dependency file v1.0
-1797870592 source:d:\langage c\proj1calculatricehdj\calculatrice\main.c
+1798078443 source:d:\langage c\proj1calculatricehdj\calculatrice\main.c
 	<stdio.h>
 	<stdlib.h>
 	<string.h>
@@ -11,6 +11,7 @@
 	"historique.h"
 	<ctype.h>
 	"variable.h"
+	"fonctions.h"
 
 1797801999 d:\langage c\proj1calculatricehdj\calculatrice\piles.h
 
@@ -46,7 +47,7 @@
 	"piles.h"
 	"tokenisation.h"
 
-1797889271 source:d:\langage c\proj1calculatricehdj\calculatrice\evaluation.c
+1797947733 source:d:\langage c\proj1calculatricehdj\calculatrice\evaluation.c
 	<stdio.h>
 	<stdlib.h>
 	<math.h>
@@ -63,7 +64,7 @@
 	<time.h>
 	"historique.h"
 
-1797713893 d:\langage c\proj1calculatricehdj\calculatrice\historique.h
+1798106117 d:\langage c\proj1calculatricehdj\calculatrice\historique.h
 
 1797870607 source:d:\langage c\proj1calculatricehdj\calculatrice\erreurs.c
 	<stdlib.h>
@@ -77,7 +78,7 @@
 	<string.h>
 	"variable.h"
 
-1797931511 source:d:\langage c\proj1calculatricehdj\calculatrice\tests.c
+1798078158 source:d:\langage c\proj1calculatricehdj\calculatrice\tests.c
 	<stdio.h>
 	<stdlib.h>
 	<string.h>
@@ -86,4 +87,13 @@
 	"tokenisation.h"
 	"organiser_expression.h"
 	"evaluation.h"
+	"fonctions.h"
+
+1798078031 source:d:\langage c\proj1calculatricehdj\calculatrice\fonctions.c
+	<stdio.h>
+	<string.h>
+	<ctype.h>
+	"fonctions.h"
+
+1797972261 d:\langage c\proj1calculatricehdj\calculatrice\fonctions.h
 

@@ -9,6 +9,7 @@
 #include "historique.h"
 #include <ctype.h>
 #include "variable.h"
+#include "fonctions.h"
 
 char *nettoyerNom(char *nom)
 {
@@ -125,17 +126,6 @@ int main(int argc, char *argv[])
                             afficherErreur(EXPRESSION_VIDE, "", 0);
                             break;
                         }
-                        int taille = strlen(expression) + 1;
-                        Token *tokens = malloc(taille * sizeof(Token));
-                        Token *sortie = malloc(taille * sizeof(Token));
-
-                        if (tokens == NULL || sortie == NULL)
-                        {
-                            printf("Erreur : memoire insuffisante !\n");
-                            free(tokens);
-                            free(sortie);
-                            break;
-                        }
 
                         char *egal = strchr(expression, '=');
                         char *calcul = expression;
@@ -144,6 +134,20 @@ int main(int argc, char *argv[])
                         if (egal != NULL)
                         {
                             *egal = '\0';
+                            char *parenG = strchr(expression, '(');
+                            if (parenG != NULL)                    /* f(x) = ... */
+                            {
+                                char nomF[20], paramF[20];
+                                char *parenD = strchr(parenG, ')');
+                                if (parenD == NULL) { printf("Erreur : definition invalide.\n"); break; }
+                                *parenG = '\0'; *parenD = '\0';
+                                strcpy(nomF, nettoyerNom(expression));
+                                strcpy(paramF, nettoyerNom(parenG + 1));
+                                definirFonction(nomF, paramF, egal + 1);
+                                printf("\n \tFonction %s(%s) definie.\n\n", nomF, paramF);
+
+                                break;
+                            }
                             nom = nettoyerNom(expression);
                             calcul = egal + 1;
                         }
@@ -156,12 +160,22 @@ int main(int argc, char *argv[])
                             if (baseSortie < 2 || baseSortie > 36)
                             {
                                 printf("Erreur : la base doit etre entre 2 et 36.\n");
-                                free(tokens);
-                                free(sortie);
                                 break;
                             }
                         }
-
+                        char developpe[400];
+                        developperFonctions(calcul, developpe, sizeof(developpe));
+                        calcul = developpe;
+                        int taille = strlen(calcul) + 1;
+                        Token *tokens = malloc(taille * sizeof(Token));
+                        Token *sortie = malloc(taille * sizeof(Token));
+                        if (tokens == NULL || sortie == NULL)
+                        {
+                            printf("Erreur : memoire insuffisante !\n");
+                            free(tokens);
+                            free(sortie);
+                            break;
+                        }
                         if (decouperExpression(calcul, tokens, &nbTokens, ans))
                         {
                             if (organiserExpression(tokens, nbTokens, sortie, &nbSortie))
@@ -185,10 +199,14 @@ int main(int argc, char *argv[])
                                 ans = resultat;
                             }
                         }
-                        free(tokens);
-                        free(sortie);
-                        break;
-                    }
+                        if (decouperExpression(calcul, tokens, &nbTokens, ans))
+                        {
+                            free(tokens);
+                            free(sortie);
+                            break;
+                        }
+
+                }
 
                 case 2:
                     afficherHistorique();
@@ -228,6 +246,7 @@ int main(int argc, char *argv[])
                         printf("\t||   255##16        -> FF               ||\n");
                         printf("\t||   10##2          -> 1010             ||\n");
                         printf("\t||   (2+3)*4##2     -> 10100            ||\n");
+                        printf("\t|| Bits : & | << >> xor                 ||\n");
                         printf("\t==========================================\n\n");
                         break;
                     }
@@ -261,9 +280,8 @@ int main(int argc, char *argv[])
         } while (choix != 6);
         void libererHistorique();
     }
-
     return 0;
-}
+    }
 
 
 

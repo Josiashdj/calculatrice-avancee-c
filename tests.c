@@ -6,6 +6,7 @@
 #include "tokenisation.h"
 #include "organiser_expression.h"
 #include "evaluation.h"
+#include "fonctions.h"
 
 int nbReussis = 0, nbEchecs = 0;
 
@@ -72,7 +73,11 @@ int main(void)
     tester("12|10", 14);
     tester("1<<4", 16);
     tester("16>>2", 4);
-    tester("1+2<<3", 24);   /* + avant << : (1+2)<<3 */
+    tester("1+2<<3", 24);
+    definirFonction("f", "x", "x^2+1");
+    char r[200];
+    developperFonctions("f(5)+f(2+3)", r, sizeof(r));
+    printf("%s\n", r);
 
     printf("\n%d reussis, %d echecs\n", nbReussis, nbEchecs);
     return nbEchecs;

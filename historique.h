@@ -2,7 +2,7 @@
 #define HISTORIQUE_H_INCLUDED
 
 typedef struct{
-    char expression[100];
+    char expression[400];
     double resultat;
     char date[30];
 
