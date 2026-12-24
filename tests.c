@@ -7,6 +7,7 @@
 #include "organiser_expression.h"
 #include "evaluation.h"
 #include "fonctions.h"
+#include "arbre.h"
 
 int nbReussis = 0, nbEchecs = 0;
 
@@ -38,6 +39,34 @@ int tester(char *expression, double attendu)
     free(sortie);
     return ok;
 }
+
+
+int testerArbre(char *expression, double attendu)
+{
+    int taille = strlen(expression) + 1;
+    Token *tokens = malloc(taille * sizeof(Token));
+    int nbTokens = 0, ok = 0;
+    double resultat = 0.0;
+
+    if (tokens != NULL && decouperExpression(expression, tokens, &nbTokens, 0.0))
+    {
+        Noeud *racine = construireArbre(tokens, nbTokens);
+        if (racine != NULL)                       /* jamais evaluer un arbre NULL */
+        {
+            resultat = evaluerArbre(racine);
+            ok = (fabs(resultat - attendu) < 0.0001);
+            libererArbre(racine);
+        }
+    }
+
+    if (ok) { printf("ARBRE OK     %s = %.4f\n", expression, resultat); nbReussis++; }
+    else    { printf("ARBRE ECHEC  %s (attendu %.4f, obtenu %.4f)\n", expression, attendu, resultat); nbEchecs++; }
+
+    free(tokens);
+    return ok;
+}
+
+
 
 int main(void)
 {
@@ -78,6 +107,12 @@ int main(void)
     char r[200];
     developperFonctions("f(5)+f(2+3)", r, sizeof(r));
     printf("%s\n", r);
+    testerArbre("2+3*4", 14);
+    testerArbre("2^3^2", 512);
+    testerArbre("10-3-2", 5);
+    testerArbre("(10+5)*2-8/4", 28);
+    testerArbre("sqrt(16)", 4);
+    testerArbre("sqrt(abs(-16))", 4);
 
     printf("\n%d reussis, %d echecs\n", nbReussis, nbEchecs);
     return nbEchecs;

@@ -247,6 +247,7 @@ int main(int argc, char *argv[])
                         printf("\t||   10##2          -> 1010             ||\n");
                         printf("\t||   (2+3)*4##2     -> 10100            ||\n");
                         printf("\t|| Bits : & | << >> xor                 ||\n");
+                        printf("\t|| Fonctions : f(x) = x^2+1 puis f(5)    ||\n");
                         printf("\t==========================================\n\n");
                         break;
                     }
