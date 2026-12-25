@@ -72,10 +72,16 @@ int main(int argc, char *argv[])
 
         if (decouperExpression(expression, tokens, &nbTokens, ans))
         {
-            if (organiserExpression(tokens, nbTokens, sortie, &nbSortie))
+            Noeud *racine = construireArbre(tokens, nbTokens);
+            if (racine != NULL)
             {
-                resultat = evaluerExpression(sortie, nbSortie);
+                resultat = evaluerArbre(racine);
+                libererArbre(racine);
                 printf("\n\tResultat : %.4f\n\n", resultat);
+            }
+            else
+            {
+                printf("\n\tErreur de syntaxe.\n\n");
             }
         }
 
