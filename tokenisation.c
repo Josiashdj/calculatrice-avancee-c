@@ -33,10 +33,10 @@ int decouperExpression(char *expression, Token *tokens, int *nbTokens, double an
         i++;
     }
 
-    while(expression[i] != '\0')  // fin de l'expression entrer par l'utilisateur
+    while(expression[i] != '\0')
     {
 
-            if (isspace(expression[i])) // isspace pour les espace entrer par l'utilisateur dans sont calcul
+            if (isspace(expression[i]))
             {
                 i++;
             }
@@ -83,7 +83,6 @@ int decouperExpression(char *expression, Token *tokens, int *nbTokens, double an
                     tokenPrecedent = NUM;
                     continue;
                 }
-                /* détecter  base#chiffres  */
                 char *fin;
                 long base = strtol(expression + i, &fin, 10);
                 if (*fin == '#' && base >= 2 && base <= 36)
@@ -106,7 +105,6 @@ int decouperExpression(char *expression, Token *tokens, int *nbTokens, double an
                     i++;
                 }
 
-                /* exposant : AVANT le '\0' */
                 if ((expression[i] == 'e' || expression[i] == 'E') &&  (isdigit(expression[i+1]) ||  ((expression[i+1] == '+' || expression[i+1] == '-') && isdigit(expression[i+2]))))
                 {
                     buffer[j++] = expression[i++];
@@ -122,7 +120,7 @@ int decouperExpression(char *expression, Token *tokens, int *nbTokens, double an
                 (*nbTokens)++;
                 tokenPrecedent = NUM;
             }
-            else if(expression[i] == '(') // parenthèse
+            else if(expression[i] == '(')
             {
                 tokens[*nbTokens].type =PAR_OUV;
                 tokens[*nbTokens].symbole = '(';
@@ -225,7 +223,7 @@ int decouperExpression(char *expression, Token *tokens, int *nbTokens, double an
                 i += 2;
                 tokenPrecedent = OP;
             }
-            else  // sinon, les opérateurs
+            else
             {
                 afficherErreur(CARACTERE_INVALIDE, expression, i);
 

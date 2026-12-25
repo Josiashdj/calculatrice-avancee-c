@@ -11,6 +11,8 @@
 #include "variable.h"
 #include "fonctions.h"
 #include "arbre.h"
+#include "grapheur.h"
+
 
 char *nettoyerNom(char *nom)
 {
@@ -92,15 +94,13 @@ int main(int argc, char *argv[])
     }
     else
     {
-        /* tout ton do while ici */
         printf("\t==========================================================================================================\n\t||\t\t\t\t\t\t\t\t\t\t\t\t\t||");
         printf("\n\t|| \t\t\t  ********* Bienvenue sur notre CALCULATRICE***********\t\t\t\t|| \n\t||\t\t\t\t\t\t\t\t\t\t\t\t\t||\n \t||\t\t *********Veuillez choisir le type d'opperation que vous voulez !*********\t\t||\n\t||\t\t\t\t\t\t\t\t\t\t\t\t\t||\n\t========================================================================================================== \n\n");
         int choix = 0;
         chargerHistorique();
         do
         {
-            /* menu... */
-            printf("\n\t \t \t 1- Effectuer un calcul \t \t  2- Voir l'historique \n\n \t \t \t 3- Effacer l'historique \t \t  4- Mode d'utilisation \n\n \t \t \t 5- A propos \t \t \t\t  6-Quitter \n   \n\n");
+            printf("\n\t \t \t 1- Effectuer un calcul \t \t  2- Voir l'historique \n\n \t \t \t 3- Effacer l'historique \t \t  4- Mode d'utilisation \n\n \t \t \t 5- A propos \t \t \t\t  6-Grapheur \n\n \t \t \t 7-Quitter \n   \n\n");
             printf("\n \t\tVeuillez entrer votre choix !\t");
 
             if (scanf("%d", &choix) !=1)
@@ -117,6 +117,111 @@ int main(int argc, char *argv[])
             switch (choix)
             {
                 case 1:
+                {
+                    printf("\n\tMode calcul : tapez 'exit' ou '\\0' pour revenir au menu.\n");
+
+                    while (1)
+                    {
+                        char expression[100];
+                        int nbTokens = 0;
+                        double resultat;
+
+                        printf("\ncalcul> ");
+                        if (fgets(expression, 100, stdin) == NULL) break;
+                        expression[strcspn(expression, "\n")] = '\0';
+
+                        if (strcmp(expression, "exit") == 0 || strcmp(expression, "\\0") == 0)
+                            break;
+
+                        if (expression[0] == '\0')
+                        {
+                            afficherErreur(EXPRESSION_VIDE, "", 0);
+                            continue;
+                        }
+
+                        char *egal = strchr(expression, '=');
+                        char *calcul = expression;
+                        char *nom = NULL;
+
+                        if (egal != NULL)
+                        {
+                            *egal = '\0';
+                            char *parenG = strchr(expression, '(');
+                            if (parenG != NULL)
+                            {
+                                char nomF[20], paramF[20];
+                                char *parenD = strchr(parenG, ')');
+                                if (parenD == NULL) { printf("Erreur : definition invalide.\n"); continue; }
+                                *parenG = '\0'; *parenD = '\0';
+                                strcpy(nomF, nettoyerNom(expression));
+                                strcpy(paramF, nettoyerNom(parenG + 1));
+                                definirFonction(nomF, paramF, egal + 1);
+                                printf("\n \tFonction %s(%s) definie.\n", nomF, paramF);
+                                continue;
+                            }
+                            nom = nettoyerNom(expression);
+                            calcul = egal + 1;
+                        }
+
+                        int baseSortie = 0;
+                        char *dieses = strstr(calcul, "##");
+                        if (dieses != NULL)
+                        {
+                            *dieses = '\0';
+                            baseSortie = atoi(dieses + 2);
+                            if (baseSortie < 2 || baseSortie > 36)
+                            {
+                                printf("Erreur : la base doit etre entre 2 et 36.\n");
+                                continue;
+                            }
+                        }
+
+                        char developpe[400];
+                        developperFonctions(calcul, developpe, sizeof(developpe));
+                        calcul = developpe;
+
+                        int taille = strlen(calcul) + 1;
+                        Token *tokens = malloc(taille * sizeof(Token));
+                        if (tokens == NULL)
+                        {
+                            printf("Erreur : memoire insuffisante !\n");
+                            continue;
+                        }
+
+                        if (decouperExpression(calcul, tokens, &nbTokens, ans))
+                        {
+                            Noeud *racine = construireArbre(tokens, nbTokens);
+                            if (racine != NULL)
+                            {
+                                erreurCalcul = 0;
+                                resultat = evaluerArbre(racine);
+                                libererArbre(racine);
+
+                                if (!erreurCalcul)
+                                {
+                                    if (baseSortie != 0)
+                                    {
+                                        printf("\n \tResultat (base %d) : ", baseSortie);
+                                        afficherBase((long)resultat, baseSortie);
+                                        printf("\n");
+                                    }
+                                    else
+                                        printf("\n \tResultat : %.4f\n", resultat);
+
+                                    if (nom != NULL) definirVariable(nom, resultat);
+                                    ajouterHistorique(calcul, resultat);
+                                    sauvegarderHistorique();
+                                    ans = resultat;
+                                }
+                            }
+                            else
+                                printf("\n \tErreur de syntaxe.\n");
+                        }
+                        free(tokens);
+                    }
+                    break;                                           /* ferme le case 1 */
+                }
+                /*case 1:
                     {
 
                         char expression[100];
@@ -142,7 +247,7 @@ int main(int argc, char *argv[])
                         {
                             *egal = '\0';
                             char *parenG = strchr(expression, '(');
-                            if (parenG != NULL)                    /* f(x) = ... */
+                            if (parenG != NULL)
                             {
                                 char nomF[20], paramF[20];
                                 char *parenD = strchr(parenG, ')');
@@ -192,7 +297,7 @@ int main(int argc, char *argv[])
                                 resultat = evaluerArbre(racine);
                                 libererArbre(racine);
 
-                                if (!erreurCalcul)                    /* ← on n'affiche que si tout va bien */
+                                if (!erreurCalcul)
                                 {
                                     if (baseSortie != 0)
                                     {
@@ -224,7 +329,7 @@ int main(int argc, char *argv[])
                             break;
                         }
 
-                }
+                } */
 
                 case 2:
                     afficherHistorique();
@@ -291,12 +396,36 @@ int main(int argc, char *argv[])
                     }
 
                 case 6:
-                    printf("MERCI D'AVOIR TESTER NOTRE PROGRAMME ! ");
-                    break;
+                    {
+                        printf("\n\n\t\t\t\t======*\t\t\t\t\t \t            *======\n");
+                        printf("\t\t\t\t\t======*\t\t\t\t\t    *======\n");
+                        printf("\t\t\t\t\t\t************* Grapheur *************\n");
+                        printf("\t\t\t\t\t======*\t\t\t\t\t    *======\n");
+                        printf("\t\t\t\t======*\t\t\t\t\t \t            *======\n\n");
+                    }
+
+                case 7:
+                    {
+                        char expr[100];
+                        double xmin, xmax;
+
+                        printf("\nExpression en x (ex: x^2) : ");
+                        fgets(expr, 100, stdin);
+                        expr[strcspn(expr, "\n")] = '\0';
+
+                        printf("xmin et xmax (ex: -5 5) : ");
+                        if (scanf("%lf %lf", &xmin, &xmax) != 2 || xmin >= xmax)
+                            printf("Erreur : intervalle invalide.\n");
+                        else
+                            tracer(expr, xmin, xmax);
+
+                        while (getchar() != '\n');
+                        break;
+                    }
 
                 default: printf("Choix invalide !\n");
             }
-        } while (choix != 6);
+        } while (choix != 7);
         void libererHistorique();
     }
     return 0;

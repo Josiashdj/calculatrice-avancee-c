@@ -38,13 +38,13 @@ static Noeud *facteur(void)
     }
         if (T[pos].type == PAR_OUV)
         {
-            pos++;                              /* saute '(' */
+            pos++;
             Noeud *n = expression();
             if (pos < N && T[pos].type == PAR_FER)
-                pos++;                          /* saute ')' */
+                pos++;
             else
             {
-                libererArbre(n);                /* parenthèse manquante */
+                libererArbre(n);
                 return NULL;
             }
             return n;
@@ -56,7 +56,7 @@ static Noeud *facteur(void)
             if (n == NULL) return NULL;
             strcpy(n->nomFonction, T[pos].nomFonction);
             pos++;
-            n->gauche = facteur();              /* l'argument : (....) */
+            n->gauche = facteur();
             return n;
         }
         return NULL;
@@ -85,7 +85,7 @@ static Noeud *puissance(void)
 
 
 
-static Noeud *terme(void)               /* * / % */
+static Noeud *terme(void)
 {
     Noeud *g = puissance();
     while (g != NULL && pos < N && T[pos].type == OP &&
@@ -96,14 +96,14 @@ static Noeud *terme(void)               /* * / % */
         pos++;
         n->gauche = g;
         n->droite = puissance();
-        g = n;                          /* le résultat devient l'enfant gauche */
+        g = n;
     }
     return g;
 }
 
 
 
-static Noeud *somme(void)          /* + - */
+static Noeud *somme(void)
 {
     Noeud *g = terme();
     while (g != NULL && pos < N && T[pos].type == OP &&
@@ -121,7 +121,7 @@ static Noeud *somme(void)          /* + - */
 
 
 
-static Noeud *decalage(void)            /* << >> */
+static Noeud *decalage(void)
 {
     Noeud *g = somme();
     while (g != NULL && pos < N && T[pos].type == OP &&
@@ -158,7 +158,7 @@ static Noeud *et(void)                  /* & */
 
 
 
-static Noeud *expression(void)          /* | et xor */
+static Noeud *expression(void)
 {
     Noeud *g = et();
     while (g != NULL && pos < N && T[pos].type == OP &&

@@ -14,7 +14,6 @@ int pileNombresEstVide(PileNombres *pile)
    return pile->indiceSommet == -1;
 }
 
-//Vérifie si la pile d'opérateurs est vide Retourne 1 si vide, 0 sinon
 int pileOperateursEstVide(PileOperateurs *pile)
 {
     return pile->indiceSommet == -1;
@@ -69,7 +68,7 @@ double depilerNombre(PileNombres *pile)
 {
     if(!pileNombresEstVide(pile))
     {
-        return pile->nombres[pile->indiceSommet--];    /*  retourne PUIS décrémente */
+        return pile->nombres[pile->indiceSommet--];
     }
     return 0.0;
 }

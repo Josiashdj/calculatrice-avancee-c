@@ -50,7 +50,6 @@ void substituer(char *corps, char *param, char *argument, char *sortie, int tail
     sortie[0] = '\0';
     while (corps[i] != '\0' && k < taille - 1)
     {
-        /* le paramètre est-il ici, sans lettre collée avant ou après ? */
         if (strncmp(corps + i, param, lp) == 0
             && !isalpha(corps[i + lp])
             && (i == 0 || !isalpha(corps[i - 1])))
@@ -76,17 +75,14 @@ void developperFonctions(char *expression, char *resultat, int taille)
     {
         if (isalpha(expression[i]))
         {
-            /* 1. lire le mot */
             char nom[20];
             int n = 0;
             while (isalpha(expression[i]) && n < 19)
                 nom[n++] = expression[i++];
             nom[n] = '\0';
 
-            /* 2. fonction connue suivie de '(' ? */
             if (fonctionExiste(nom) && expression[i] == '(')
             {
-                /* compter les parenthèses */
                 int profondeur = 1;
                 int debut = i + 1;
                 int j = debut;
@@ -97,7 +93,6 @@ void developperFonctions(char *expression, char *resultat, int taille)
                     j++;
                 }
 
-                /* argument = expression[debut .. j-2] */
                 char argument[100];
                 int la = (j - 1) - debut;
                 if (la < 0) la = 0;
@@ -105,7 +100,6 @@ void developperFonctions(char *expression, char *resultat, int taille)
                 strncpy(argument, expression + debut, la);
                 argument[la] = '\0';
 
-                /* retrouver la fonction */
                 int f;
                 for (f = 0; f < nbFonctions; f++)
                     if (strcmp(tableFonctions[f].nom, nom) == 0) break;
@@ -115,11 +109,10 @@ void developperFonctions(char *expression, char *resultat, int taille)
                            argument, corps, sizeof(corps));
 
                 k += snprintf(resultat + k, taille - k, "(%s)", corps);
-                i = j;                 /* on saute f(...) entier */
+                i = j;
             }
             else
             {
-                /* 3. mot ordinaire : recopier tel quel */
                 k += snprintf(resultat + k, taille - k, "%s", nom);
             }
         }

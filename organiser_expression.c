@@ -20,7 +20,6 @@ int priorite(char op)
 
 int organiserExpression(Token *tokens, int nbTokens, Token *sortie, int *nbSortie)
 {
-    /* piles des diff oppérateur, on initialise et on ajoute un compteur */
     PileOperateurs pile;
     initialiserOperateurs(&pile);
     *nbSortie = 0;
@@ -30,35 +29,27 @@ int organiserExpression(Token *tokens, int nbTokens, Token *sortie, int *nbSorti
     int i;
     for(i=0; i< nbTokens;i++)
     {
-        // Si l'expression est un nombre
         if(tokens[i].type ==NUM)
         {
-            /* On copie l'expression du calcul entrrer dans la sortie et on passe a l'expression suivante*/
             sortie[*nbSortie]= tokens[i];
             (*nbSortie)++;
         }
-        // Si l'expression est un opérateur arithmétique, on applique les regle du PEMDAS
         else if(tokens[i].type == OP)
         {
-            // on verifie la priorite entre les operateur
             while (!pileOperateursEstVide(&pile)  && lireSommetOperateur(&pile) != '('  && lireSommetOperateur(&pile) != 'f'  && (priorite(lireSommetOperateur(&pile)) > priorite(tokens[i].symbole)  || (priorite(lireSommetOperateur(&pile)) == priorite(tokens[i].symbole)  && tokens[i].symbole != '^')))
             {
                 sortie[*nbSortie].type = OP;
                 sortie[*nbSortie].symbole = depilerOperateur(&pile);
                 (*nbSortie)++;
             }
-            // on empile l'operateur actuel
             empilerOperateur(&pile, tokens[i].symbole);
         }
-        // Si l'expression est une parenthèse ouvrante
         else if(tokens[i].type == PAR_OUV)
         {
             empilerOperateur(&pile, '(');
         }
-        // Si l'expression est une parenthèse fermante
         else if(tokens[i].type == PAR_FER)
         {
-            // on depile
             while(!pileOperateursEstVide(&pile) && lireSommetOperateur(&pile) != '(' )
             {
                 sortie[*nbSortie].type = OP;

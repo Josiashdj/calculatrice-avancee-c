@@ -8,6 +8,8 @@
 #include "evaluation.h"
 #include "fonctions.h"
 #include "arbre.h"
+#include "grapheur.h"
+
 
 int nbReussis = 0, nbEchecs = 0;
 
@@ -118,6 +120,7 @@ int main(void)
     testerArbre("1+2<<3", 24);
     testerArbre("12|10", 14);
     testerArbre("12 xor 10", 6);
+    tracer("x^2", -5, 5);
 
     printf("\n%d reussis, %d echecs\n", nbReussis, nbEchecs);
     return nbEchecs;

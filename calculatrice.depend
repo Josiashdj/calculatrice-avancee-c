@@ -1,5 +1,5 @@
 # depslib dependency file v1.0
-1798181611 source:d:\langage c\proj1calculatricehdj\calculatrice\main.c
+1798227604 source:d:\langage c\proj1calculatricehdj\calculatrice\main.c
 	<stdio.h>
 	<stdlib.h>
 	<string.h>
@@ -13,17 +13,18 @@
 	"variable.h"
 	"fonctions.h"
 	"arbre.h"
+	"grapheur.h"
 
 1797801999 d:\langage c\proj1calculatricehdj\calculatrice\piles.h
 
-1797801921 source:d:\langage c\proj1calculatricehdj\calculatrice\piles.c
+1798227626 source:d:\langage c\proj1calculatricehdj\calculatrice\piles.c
 	<stdio.h>
 	<stdlib.h>
 	"piles.h"
 
 1788654144 d:\langage c\proj1calculatricehdj\calculatrice\tokenisation.h
 
-1797932102 source:d:\langage c\proj1calculatricehdj\calculatrice\tokenisation.c
+1798227934 source:d:\langage c\proj1calculatricehdj\calculatrice\tokenisation.c
 	<stdio.h>
 	<stdlib.h>
 	<ctype.h>
@@ -32,7 +33,7 @@
 	"string.h"
 	"variable.h"
 
-1797931418 source:d:\langage c\proj1calculatricehdj\calculatrice\organiser_expression.c
+1798227875 source:d:\langage c\proj1calculatricehdj\calculatrice\organiser_expression.c
 	<stdio.h>
 	<stdlib.h>
 	"organiser_expression.h"
@@ -79,7 +80,7 @@
 	<string.h>
 	"variable.h"
 
-1798146573 source:d:\langage c\proj1calculatricehdj\calculatrice\tests.c
+1798182992 source:d:\langage c\proj1calculatricehdj\calculatrice\tests.c
 	<stdio.h>
 	<stdlib.h>
 	<string.h>
@@ -90,8 +91,9 @@
 	"evaluation.h"
 	"fonctions.h"
 	"arbre.h"
+	"grapheur.h"
 
-1798078031 source:d:\langage c\proj1calculatricehdj\calculatrice\fonctions.c
+1798227780 source:d:\langage c\proj1calculatricehdj\calculatrice\fonctions.c
 	<stdio.h>
 	<string.h>
 	<ctype.h>
@@ -99,7 +101,7 @@
 
 1797972261 d:\langage c\proj1calculatricehdj\calculatrice\fonctions.h
 
-1798181257 source:d:\langage c\proj1calculatricehdj\calculatrice\arbre.c
+1798228162 source:d:\langage c\proj1calculatricehdj\calculatrice\arbre.c
 	<stdio.h>
 	<stdlib.h>
 	<math.h>
@@ -109,4 +111,16 @@
 
 1798181187 d:\langage c\proj1calculatricehdj\calculatrice\arbre.h
 	"tokenisation.h"
+
+1798227825 source:d:\langage c\proj1calculatricehdj\calculatrice\grapheur.c
+	<stdio.h>
+	<stdlib.h>
+	<string.h>
+	<math.h>
+	"tokenisation.h"
+	"arbre.h"
+	"variable.h"
+	"grapheur.h"
+
+1798182316 d:\langage c\proj1calculatricehdj\calculatrice\grapheur.h
 
