@@ -188,25 +188,29 @@ int main(int argc, char *argv[])
                            Noeud *racine = construireArbre(tokens, nbTokens);
                             if (racine != NULL)
                             {
+                                erreurCalcul = 0;
                                 resultat = evaluerArbre(racine);
                                 libererArbre(racine);
 
-                                if (baseSortie != 0)
+                                if (!erreurCalcul)                    /* ← on n'affiche que si tout va bien */
                                 {
-                                    printf("\n \tResultat (base %d) : ", baseSortie);
-                                    afficherBase((long)resultat, baseSortie);
-                                    printf("\n\n");
-                                }
-                                else
-                                {
-                                    printf("\n \tResultat : %.4f\n\n", resultat);
-                                }
-                                if (nom != NULL)
-                                    definirVariable(nom, resultat);
+                                    if (baseSortie != 0)
+                                    {
+                                        printf("\n \tResultat (base %d) : ", baseSortie);
+                                        afficherBase((long)resultat, baseSortie);
+                                        printf("\n\n");
+                                    }
+                                    else
+                                    {
+                                        printf("\n \tResultat : %.4f\n\n", resultat);
+                                    }
+                                    if (nom != NULL)
+                                        definirVariable(nom, resultat);
 
-                                ajouterHistorique(calcul, resultat);
-                                sauvegarderHistorique();
-                                ans = resultat;
+                                    ajouterHistorique(calcul, resultat);
+                                    sauvegarderHistorique();
+                                    ans = resultat;
+                                }
                             }
                             else
                             {

@@ -12,7 +12,7 @@ typedef struct Noeud {
     struct Noeud *droite;
 } Noeud;
 
-
+extern int erreurCalcul;
 Noeud *construireArbre(Token *tokens, int nbTokens);
 double evaluerArbre(Noeud *n);
 void   libererArbre(Noeud *n);

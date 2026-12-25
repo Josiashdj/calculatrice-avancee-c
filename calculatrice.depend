@@ -1,5 +1,5 @@
 # depslib dependency file v1.0
-1798107606 source:d:\langage c\proj1calculatricehdj\calculatrice\main.c
+1798181611 source:d:\langage c\proj1calculatricehdj\calculatrice\main.c
 	<stdio.h>
 	<stdlib.h>
 	<string.h>
@@ -12,6 +12,7 @@
 	<ctype.h>
 	"variable.h"
 	"fonctions.h"
+	"arbre.h"
 
 1797801999 d:\langage c\proj1calculatricehdj\calculatrice\piles.h
 
@@ -98,7 +99,7 @@
 
 1797972261 d:\langage c\proj1calculatricehdj\calculatrice\fonctions.h
 
-1798146962 source:d:\langage c\proj1calculatricehdj\calculatrice\arbre.c
+1798181257 source:d:\langage c\proj1calculatricehdj\calculatrice\arbre.c
 	<stdio.h>
 	<stdlib.h>
 	<math.h>
@@ -106,6 +107,6 @@
 	"arbre.h"
 	"erreurs.h"
 
-1798108104 d:\langage c\proj1calculatricehdj\calculatrice\arbre.h
+1798181187 d:\langage c\proj1calculatricehdj\calculatrice\arbre.h
 	"tokenisation.h"
 

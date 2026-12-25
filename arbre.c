@@ -6,7 +6,7 @@
 #include "erreurs.h"
 
 
-
+int erreurCalcul = 0;
 static Token *T;
 static int N, pos;
 void libererArbre(Noeud *n);
@@ -225,6 +225,7 @@ double evaluerArbre(Noeud *n)
         if (b == 0)
         {
             afficherErreur(DIVISION_ZERO, "", 0);
+            erreurCalcul = 1;
             return 0.0;
         }
         resultat = a / b;
