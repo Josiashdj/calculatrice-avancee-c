@@ -4,3 +4,4 @@ tui_test
 *.exe
 bin/
 obj/
+Historique_de_calculs.txt
