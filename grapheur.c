@@ -92,7 +92,6 @@ void tracer(char *expression, double xmin, double xmax)
     for (l = 0; l < HAUT; l++) grille[l][colZero] = '|';
     grille[ligneZero][colZero] = '+';
 
-    /* 4. courbe, reliee entre colonnes voisines */
     for (c = 0; c < LARG; c++)
     {
         ligne[c] = -1;

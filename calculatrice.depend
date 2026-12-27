@@ -1,5 +1,5 @@
 # depslib dependency file v1.0
-1798332913 source:d:\langage c\proj1calculatricehdj\calculatrice\main.c
+1798333581 source:d:\langage c\proj1calculatricehdj\calculatrice\main.c
 	<stdio.h>
 	<stdlib.h>
 	<string.h>
@@ -58,7 +58,7 @@
 	"erreurs.h"
 	"tokenisation.h"
 
-1798328430 d:\langage c\proj1calculatricehdj\calculatrice\erreurs.h
+1798333581 d:\langage c\proj1calculatricehdj\calculatrice\erreurs.h
 
 1797714110 source:d:\langage c\proj1calculatricehdj\calculatrice\historique.c
 	<stdio.h>
@@ -69,7 +69,7 @@
 
 1798106117 d:\langage c\proj1calculatricehdj\calculatrice\historique.h
 
-1798328873 source:d:\langage c\proj1calculatricehdj\calculatrice\erreurs.c
+1798333581 source:d:\langage c\proj1calculatricehdj\calculatrice\erreurs.c
 	<stdlib.h>
 	<stdio.h>
 	"erreurs.h"
@@ -128,7 +128,7 @@
 1798229223 source:d:\langage c\proj1calculatricehdj\calculatrice\test_tui.c
 	"tui.h"
 
-1798229100 d:\langage c\proj1calculatricehdj\calculatrice\tui.h
+1798333581 d:\langage c\proj1calculatricehdj\calculatrice\tui.h
 
 1798329870 source:d:\langage c\proj1calculatricehdj\calculatrice\tui.c
 	<ncurses.h>
