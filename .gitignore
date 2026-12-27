@@ -1,0 +1,6 @@
+calc
+tui_test
+*.o
+*.exe
+bin/
+obj/
