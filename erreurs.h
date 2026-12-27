@@ -10,5 +10,6 @@ typedef enum {
 } TypeErreur;
 
 void afficherErreur(TypeErreur erreur, char *expression, int position);
+extern int modeSilencieux;
 
 #endif // ERREURS_H_INCLUDED

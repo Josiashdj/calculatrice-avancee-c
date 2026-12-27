@@ -2,8 +2,11 @@
 #include <stdio.h>
 #include "erreurs.h"
 
+int modeSilencieux = 0;      /* erreurs.c */
+
 void afficherErreur(TypeErreur erreur, char *expression, int position)
 {
+    if (modeSilencieux) return;
     printf("%s\n", expression);
     int j;
     for (j = 0; j < position; j++)

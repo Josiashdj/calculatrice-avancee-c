@@ -49,11 +49,13 @@ void afficherBase(long n, int base)
 
 int main(int argc, char *argv[])
 {
+    #ifndef _WIN32
+        #include "tui.h"
+    #endif
     double ans = 0.0;
     if (argc == 2)
     {
         int nbTokens = 0;
-        int nbSortie = 0;
         double resultat;
 
         int taille = strlen(argv[1]) + 1;
@@ -341,37 +343,64 @@ int main(int argc, char *argv[])
 
                 case 4:
                     {
-                        printf("\n\t==========================================\n");
-                        printf("\t||         MODE D'UTILISATION           ||\n");
-                        printf("\t==========================================\n");
-                        printf("\t|| Operateurs supportes :               ||\n");
-                        printf("\t||   (+)   Addition                     ||\n");
-                        printf("\t||   (-)   Soustraction                 ||\n");
-                        printf("\t||   (*)   Multiplication               ||\n");
-                        printf("\t||   (/)   Division                     ||\n");
-                        printf("\t||   (^)   Puissance                    ||\n");
-                        printf("\t||                                      ||\n");
-                        printf("\t|| Exemples :                           ||\n");
-                        printf("\t||   2 * (12 * 4) + 4 / 3               ||\n");
-                        printf("\t||   (10 + 5) * 2 - 8 / 4               ||\n");
-                        printf("\t||   2 ^ 10                             ||\n");
-                        printf("\t||                                      ||\n");
-                        printf("\t||                                      ||\n");
-                        printf("\t|| Autres :                             ||\n");
-                        printf("\t||   %%  modulo     sqrt(16)  pi  e  ans ||\n");
-                        printf("\t||   x = 5  (variable)   1.5e-3         ||\n");
-                        printf("\t|| Conversion en base 10 :              ||\n");
-                        printf("\t||   0xFF     hexadecimal  (255)        ||\n");
-                        printf("\t||   0b1010   binaire      (10)         ||\n");
-                        printf("\t||   5#1234   base 5       (194)        ||\n");
-                        printf("\t||                                      ||\n");
-                        printf("\t|| Conversion base à base :             ||\n");
-                        printf("\t||   255##16        -> FF               ||\n");
-                        printf("\t||   10##2          -> 1010             ||\n");
-                        printf("\t||   (2+3)*4##2     -> 10100            ||\n");
-                        printf("\t|| Bits : & | << >> xor                 ||\n");
-                        printf("\t|| Fonctions : f(x) = x^2+1 puis f(5)    ||\n");
-                        printf("\t==========================================\n\n");
+                        printf("\n\t==================================================================\n");
+                        printf("\t||\t\t         MODE D'UTILISATION            \t\t||\n");
+                        printf("\t==================================================================\n");
+
+                        printf("\t|| 1. CALCULER (option 1)                                       ||\n");
+                        printf("\t||   Tape ton calcul puis Entree. Tape 'exit' pour              ||\n");
+                        printf("\t||   revenir au menu. Tu peux enchainer les calculs.            ||\n");
+                        printf("\t||   Exemple : 2*(12*4)+4/3   ->  97.3333                       ||\n");
+                        printf("\t==================================================================\n");
+
+                        printf("\t|| 2. OPERATEURS                                                ||\n");
+                        printf("\t||   +  addition         -  soustraction                        ||\n");
+                        printf("\t||   *  multiplication   /  division                            ||\n");
+                        printf("\t||   %%  modulo (reste)   ^  puissance                           ||\n");
+                        printf("\t||   Les parentheses et le moins unaire marchent :              ||\n");
+                        printf("\t||   (10+5)*2   et   5*-2                                       ||\n");
+                        printf("\t==================================================================\n");
+
+                        printf("\t|| 3. CONSTANTES ET RESULTAT PRECEDENT                          ||\n");
+                        printf("\t||   pi  e  ans (= dernier resultat)                            ||\n");
+                        printf("\t||   Exemple : 2*pi    puis    ans+1                            ||\n");
+                        printf("\t==================================================================\n");
+
+                        printf("\t|| 4. FONCTIONS MATHEMATIQUES                                   ||\n");
+                        printf("\t||   sqrt(16)  abs(-5)  sin(0)  cos(pi)                         ||\n");
+                        printf("\t==================================================================\n");
+
+                        printf("\t|| 5. VARIABLES ET FONCTIONS A TOI                              ||\n");
+                        printf("\t||   x = 5            cree la variable x                        ||\n");
+                        printf("\t||   x + 2            -> 7                                      ||\n");
+                        printf("\t||   f(x) = x^2 + 1   cree la fonction f                        ||\n");
+                        printf("\t||   f(3)             -> 10                                     ||\n");
+                        printf("\t==================================================================\n");
+
+                        printf("\t|| 6. NOMBRES SPECIAUX                                          ||\n");
+                        printf("\t||   1.5e-3    notation scientifique                            ||\n");
+                        printf("\t||   0xFF      hexadecimal (255)                                ||\n");
+                        printf("\t||   0b1010    binaire (10)                                     ||\n");
+                        printf("\t||   5#1234    base 5 (194)                                     ||\n");
+                        printf("\t==================================================================\n");
+
+                        printf("\t|| 7. CONVERTIR UN RESULTAT                                     ||\n");
+                        printf("\t||   Ajoute ##base a la fin (2 a 36) :                          ||\n");
+                        printf("\t||   255##16   ->  FF                                           ||\n");
+                        printf("\t||   10##2     ->  1010                                         ||\n");
+                        printf("\t==================================================================\n");
+                        printf("\t|| 8. OPERATIONS SUR LES BITS                                   ||\n");
+                        printf("\t||   &  ET     |  OU     xor  OU exclusif                       ||\n");
+                        printf("\t||   <<  decalage gauche   >>  decalage droite                  ||\n");
+                        printf("\t||   Exemple : 12&10  ->  8     1<<4  ->  16                    ||\n");
+                        printf("\t==================================================================\n");
+                        printf("\t|| 9. GRAPHEUR (option 6)                                       ||\n");
+                        printf("\t||   Ecris une expression en x (ex: sin(x)),                    ||\n");
+                        printf("\t||   puis xmin et xmax (ex: -6 6).                              ||\n");
+                        printf("\t==================================================================\n");
+                        printf("\t|| 10. LIGNE DE COMMANDE\n");
+                        printf("\t||    calculatrice.exe \"2*(3+4)\"                                ||\n");
+                        printf("\t==================================================================\n");
                         break;
                     }
 
@@ -422,6 +451,9 @@ int main(int argc, char *argv[])
                         while (getchar() != '\n');
                         break;
                     }
+                #ifndef _WIN32
+                case 8: lancerTUI(); break;
+                #endif
 
                 default: printf("Choix invalide !\n");
             }
